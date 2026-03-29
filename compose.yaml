@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:18.1
+    container_name: vidyarthidesk_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: vidyarthidesk
+    volumes:
+      - pgdata:/var/lib/postgresql
+    ports:
+      - "5432:5432"
+
+  api:
+    image: vaishakhgk/vidyarthidesk:latest
+    container_name: vidyarthidesk_api
+    ports:
+      - "8080:9000"
+    environment:
+      - PORT=9000
+      - JWT_SECRET=secret
+      - GOOSE_DBSTRING=postgres://postgres:postgres@db:5432/vidyarthidesk
+      - PRE_FORK=false
+    depends_on:
+      - db
+    restart: always
+
+volumes:
+  pgdata:

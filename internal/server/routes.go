@@ -34,7 +34,7 @@ func (s *WebServer) RegisterRoutes() {
 	api.Post("/auth/login", authHandler.Login)
 	api.Post("/auth/refresh", authHandler.RefreshToken)
 
-	protected := api.Group("/", middleware.JWTMiddleware(s.Config.JWTSecret))
+	protected := api.Group("", middleware.JWTMiddleware(s.Config.JWTSecret))
 
 	protected.Get("/auth/me", authHandler.Me)
 }

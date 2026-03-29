@@ -1,6 +1,7 @@
 package middleware
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/Keracode/vidyarthidesk-backend/internal/dto"
@@ -10,6 +11,7 @@ import (
 
 func JWTMiddleware(jwtSecret string) fiber.Handler {
 	return func(c fiber.Ctx) error {
+		fmt.Println(c.OriginalURL())
 		authHeader := c.Get("Authorization")
 		if authHeader == "" {
 			return c.Status(fiber.StatusUnauthorized).JSON(dto.ErrorRes{

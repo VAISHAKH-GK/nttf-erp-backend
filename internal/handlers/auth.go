@@ -125,7 +125,7 @@ func (h *AuthHandler) handleError(c fiber.Ctx, err error) error {
 		})
 	case errors.Is(err, domain.ErrTokenRevoked):
 		return c.Status(fiber.StatusUnauthorized).JSON(dto.ErrorRes{
-			Error:   "Unauthorized",
+			Error:   "InvalidToken",
 			Message: "Token has been revoked",
 		})
 	case errors.Is(err, domain.ErrInvalidToken):
